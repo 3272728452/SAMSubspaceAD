@@ -1,0 +1,15 @@
+PartSubAD
+
+This distribution adapts code and the evaluation protocol from SubspaceAD
+by Camile Lendering, Erkut Akdag and Egor Bondarev.
+https://github.com/CLendering/SubspaceAD
+Upstream commit ef56d5c8ab2f1feb7dda1c93b25cc3f73f0960d7
+The upstream Apache License 2.0 text is included in LICENSE.
+
+The modified implementation reorganizes feature extraction, the two-pass
+PCA baseline and evaluation. It adds part segmentation, cross-image
+grouping, soft reconstruction, joint retrieval, background handling and
+ablation reports. This is an independent derivative implementation.
+
+The dataset, checkpoints and external libraries are distributed separately
+by their providers, each under its own terms.

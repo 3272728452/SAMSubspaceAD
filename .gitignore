@@ -1,0 +1,27 @@
+# Only release code and documentation belong in this repository.
+/*
+!/.gitignore
+!/LICENSE
+!/NOTICE
+!/README.md
+!/README.zh-CN.md
+!/requirements.txt
+!/partsubad/
+!/tests/
+/partsubad/*
+!/partsubad/*.py
+/tests/*
+!/tests/*.py
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.tar*
+*.npy
+*.npz
+*.csv
+*.zip
+.env
