@@ -109,6 +109,21 @@ The following are five-seed macro averages from the fixed DINOv3-B/16, 512 × 51
 - **J, joint matching.** Concatenate the normalized patch and its normalized 3 × 3 neighborhood descriptor. Search within the first-pass supports with FP16 dot products, then measure the FP32 squared distance to that same anchor, divided by two. Fuse as √(residual × distance).
 - **B, background suppression.** Use the image-specific SAM and DINO background rule. If support masks contain a separate background group, clear test pixels farther than 64 pixels from foreground after bilinear resizing and Gaussian smoothing. Disabling B leaves support-side background modeling intact.
 
+### DINOv3 ViT-L/16 · Layers 16, 18 and 20
+
+[Download DINOv3 ViT-L/16 from Meta](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m/tree/main) (`config.json`, `preprocessor_config.json` and `model.safetensors`).
+
+This separate ViT-L experiment averaged layers 16, 18 and 20 for detection and layers 16 and 20 for background estimation. Results are macro averages over all 15 MVTec AD categories and five seeds (42–46).
+
+| Shot | Arm | Image AUROC ± SD | Image AP | Pixel AUROC | AU-PRO |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1-shot | A | 0.969664 ± 0.008827 | 0.984043 | 0.974074 | 0.942629 |
+| 1-shot | **PJB** | **0.981577 ± 0.007219** | 0.991836 | 0.978202 | 0.952923 |
+| 2-shot | A | 0.972924 ± 0.005807 | 0.986268 | 0.975804 | 0.945917 |
+| 2-shot | **PJB** | **0.984470 ± 0.003945** | 0.993276 | 0.979752 | 0.957405 |
+| 4-shot | A | 0.975963 ± 0.006153 | 0.987313 | 0.976771 | 0.947759 |
+| 4-shot | **PJB** | **0.987201 ± 0.004395** | 0.994393 | 0.980732 | 0.959903 |
+
 ## Ablations
 
 Each entry is image AUROC. A and P are mutually exclusive reconstruction choices. Suffixes J and B turn on the other two modules.
